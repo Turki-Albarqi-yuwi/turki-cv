@@ -334,16 +334,19 @@ export default function CVDocument() {
             </details>
 
             {/* Right Controls: Social Icons + Language Switch + Print CV */}
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              <ul className="m-0 hidden list-none items-center gap-1 p-0 sm:flex">
+            <div className="flex items-center gap-1.5 sm:gap-2.5">
+              <ul className="m-0 flex list-none items-center gap-0.5 p-0 sm:gap-1">
                 {header.socials.map((social) => (
-                  <li key={social.id}>
+                  <li
+                    key={social.id}
+                    className={social.comingSoon ? 'hidden sm:block' : ''}
+                  >
                     {social.comingSoon || !social.url ? (
                       <span
                         title={social.label}
                         aria-label={social.label}
                         aria-disabled="true"
-                        className="inline-flex h-10 w-10 cursor-default items-center justify-center rounded-lg text-[var(--muted)]/40"
+                        className="inline-flex h-9 w-9 cursor-default items-center justify-center rounded-lg text-[var(--muted)]/40 sm:h-10 sm:w-10"
                       >
                         <SocialIcon id={social.id} />
                       </span>
@@ -354,7 +357,7 @@ export default function CVDocument() {
                         rel={social.id === 'email' ? undefined : 'noopener noreferrer'}
                         aria-label={social.label}
                         title={social.label}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--accent)]"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--accent)] sm:h-10 sm:w-10"
                       >
                         <SocialIcon id={social.id} />
                       </a>
@@ -367,7 +370,7 @@ export default function CVDocument() {
                 type="button"
                 onClick={toggleLanguage}
                 aria-label={ui.switchLangLabel}
-                className="subtle-btn font-mono-tabular min-w-[52px]"
+                className="subtle-btn font-mono-tabular min-h-[38px] min-w-[44px] px-2.5 sm:min-h-[40px] sm:min-w-[52px] sm:px-3.5"
               >
                 {ui.switchLangText}
               </button>
@@ -375,7 +378,8 @@ export default function CVDocument() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="primary-cta min-h-[40px] px-4 text-sm"
+                aria-label={ui.downloadCv}
+                className="primary-cta min-h-[38px] px-2.5 text-sm sm:min-h-[40px] sm:px-4"
               >
                 <svg
                   width="15"
@@ -392,7 +396,8 @@ export default function CVDocument() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>{ui.downloadCv}</span>
+                <span className="hidden sm:inline">{ui.downloadCv}</span>
+                <span className="sm:hidden">CV</span>
               </button>
             </div>
           </div>
@@ -697,6 +702,20 @@ export default function CVDocument() {
                       {copied ? ui.emailCopied : ui.copyEmail}
                     </button>
                   </div>
+
+                  {header.socials[0]?.url && (
+                    <a
+                      href={header.socials[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono-tabular inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      <SocialIcon id="github" />
+                      <span className="underline underline-offset-4">
+                        {header.socials[0].handle}
+                      </span>
+                    </a>
+                  )}
 
                   <p className="font-mono-tabular m-0 text-xs text-[var(--muted)]">
                     {header.location}
