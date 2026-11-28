@@ -215,7 +215,6 @@ export const cvData: Record<Locale, CVContent> = {
         { key: 'university', value: 'Shaqra University (CS)' },
         { key: 'daily_os', value: 'Linux (5+ years)' },
         { key: 'focus', value: 'Cloud, Automation & AI' },
-        { key: 'soundtrack', value: 'Rock & Metal' },
       ],
     },
     techStack: [
@@ -457,7 +456,6 @@ export const cvData: Record<Locale, CVContent> = {
         { key: 'الجامعة', value: 'جامعة شقراء (علوم حاسب)' },
         { key: 'النظام', value: 'لينكس (5+ سنوات)' },
         { key: 'الاهتمام', value: 'السحابة، الأتمتة والـ AI' },
-        { key: 'الموسيقى', value: 'الروك والميتال' },
       ],
     },
     techStack: [

@@ -426,7 +426,7 @@ export default function CVDocument() {
             </div>
 
             {/* Compact Terminal-Inspired Personal Spec Readout */}
-            <dl className="mt-8 grid max-w-[900px] grid-cols-1 gap-3 border-t border-[var(--line-color)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-8 grid max-w-[780px] grid-cols-1 gap-4 border-t border-[var(--line-color)] pt-6 sm:grid-cols-3">
               {data.whoami.facts.map((fact, idx) => (
                 <div key={idx} className="space-y-1">
                   <dt className="font-mono-tabular text-xs text-[var(--accent)]">
