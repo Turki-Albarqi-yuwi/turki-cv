@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/asset';
+
 export type TechIconName =
   | 'python'
   | 'go'
@@ -56,7 +58,7 @@ export default function TechIcon({
   className = 'h-5 w-5 shrink-0 object-contain',
   onLightSurface = false,
 }: Props) {
-  const src = LOGO_SRC[name] ?? '/logos/terminal.svg';
+  const src = assetUrl(LOGO_SRC[name] ?? '/logos/terminal.svg');
   const invertClass = !onLightSurface && INVERT_ON_DARK.has(name) ? 'invert' : '';
   const roundedClass = name === 't3code' ? 'rounded-[4px]' : '';
 

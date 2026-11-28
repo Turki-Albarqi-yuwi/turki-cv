@@ -1,4 +1,5 @@
 import type { ComingSoonNotice as ComingSoonNoticeData, Locale } from '../data/cv';
+import { assetUrl } from '../utils/asset';
 
 interface Props {
   notice: ComingSoonNoticeData;
@@ -13,10 +14,11 @@ export default function ComingSoonNotice({
   locale,
   ownerName,
 }: Props) {
-  const frameBg =
+  const frameBg = assetUrl(
     kind === 'projects'
       ? '/frames/projects-frame.jpg'
-      : '/frames/certifications-frame.jpg';
+      : '/frames/certifications-frame.jpg'
+  );
 
   const frameTilt = kind === 'projects' ? '-1.7deg' : '1.5deg';
   const tapeTilt = kind === 'projects' ? '-4.5deg' : '3.5deg';

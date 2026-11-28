@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 
 export interface StickerConfig {
   id: string;
@@ -126,7 +127,7 @@ function DraggableSticker({
       }`}
     >
       <img
-        src={sticker.logo}
+        src={assetUrl(sticker.logo)}
         alt={sticker.label}
         draggable={false}
         className="pointer-events-none h-7 w-7 object-contain sm:h-8 sm:w-8"
