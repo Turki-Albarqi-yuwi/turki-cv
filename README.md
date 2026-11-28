@@ -1,14 +1,5 @@
-# Turki Al-Bariqi | Editorial Digital CV
+# Turki Al-Bariqi CV
 
-A minimalist editorial CV built with **Astro, React, TypeScript, and Tailwind CSS**.
-
-## Highlights
-
-- Editorial dark navy palette (`#131E3A`) with restrained typography (`IBM Plex Sans` + `IBM Plex Mono`).
-- English (LTR) default with instant Arabic (RTL) toggle.
-- Print-optimized A4 stylesheet (`@media print`) that automatically converts to crisp black-on-white typography for PDF export.
-- Single structured data file (`src/data/cv.ts`) with automatic empty-section hiding and curated "Adding soon" editorial notices for **Projects** and **Certifications**.
-- Upgraded design prompt saved in `PROMPT.md`.
 
 ## Quick Start
 
