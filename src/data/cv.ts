@@ -77,6 +77,8 @@ export interface CVContent {
     downloadCv: string;
     switchLangLabel: string;
     switchLangText: string;
+    switchToLightLabel: string;
+    switchToDarkLabel: string;
     exploreTechStack: string;
     backToTop: string;
     copyEmail: string;
@@ -146,6 +148,8 @@ export const cvData: Record<Locale, CVContent> = {
       downloadCv: 'Download CV',
       switchLangLabel: 'Switch language to Arabic',
       switchLangText: 'عربي',
+      switchToLightLabel: 'Switch to light mode',
+      switchToDarkLabel: 'Switch to dark mode',
       exploreTechStack: 'Explore tech stack',
       backToTop: 'Back to top',
       copyEmail: 'Copy email',
@@ -387,6 +391,8 @@ export const cvData: Record<Locale, CVContent> = {
       downloadCv: 'تحميل CV',
       switchLangLabel: 'تبديل اللغة إلى الإنجليزية',
       switchLangText: 'EN',
+      switchToLightLabel: 'التبديل إلى الوضع الفاتح',
+      switchToDarkLabel: 'التبديل إلى الوضع الداكن',
       exploreTechStack: 'استعرض التقنيات',
       backToTop: 'العودة للأعلى',
       copyEmail: 'نسخ البريد',

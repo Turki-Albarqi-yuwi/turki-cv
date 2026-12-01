@@ -46,6 +46,8 @@ const LOGO_SRC: Record<TechIconName, string> = {
 };
 
 const INVERT_ON_DARK = new Set<TechIconName>(['github']);
+const INVERT_ON_LIGHT = new Set<TechIconName>(['kimi']);
+const ROUNDED_BADGE = new Set<TechIconName>(['t3code', 'opencode']);
 
 interface Props {
   name: TechIconName;
@@ -59,8 +61,14 @@ export default function TechIcon({
   onLightSurface = false,
 }: Props) {
   const src = assetUrl(LOGO_SRC[name] ?? '/logos/terminal.svg');
-  const invertClass = !onLightSurface && INVERT_ON_DARK.has(name) ? 'invert' : '';
-  const roundedClass = name === 't3code' ? 'rounded-[4px]' : '';
+  const invertDarkClass =
+    !onLightSurface && INVERT_ON_DARK.has(name) ? 'logo-invert-dark' : '';
+  const invertLightClass = INVERT_ON_LIGHT.has(name)
+    ? onLightSurface
+      ? 'invert hue-rotate-180'
+      : 'logo-invert-light'
+    : '';
+  const roundedClass = ROUNDED_BADGE.has(name) ? 'rounded-[4px]' : '';
 
   return (
     <img
@@ -69,7 +77,7 @@ export default function TechIcon({
       aria-hidden="true"
       loading="lazy"
       decoding="async"
-      className={`${className} ${invertClass} ${roundedClass}`.trim()}
+      className={`${className} ${invertDarkClass} ${invertLightClass} ${roundedClass}`.trim()}
     />
   );
 }

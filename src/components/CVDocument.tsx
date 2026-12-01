@@ -96,8 +96,48 @@ function TimelineBlock({ items }: { items: TimelineOrganization[] }) {
   );
 }
 
+type Theme = 'dark' | 'light';
+
+function ThemeIcon({ theme }: { theme: Theme }) {
+  if (theme === 'dark') {
+    return (
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5V4.8M12 19.2V21.5M4.93 4.93L6.55 6.55M17.45 17.45L19.07 19.07M2.5 12H4.8M19.2 12H21.5M4.93 19.07L6.55 17.45M17.45 6.55L19.07 4.93" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+    </svg>
+  );
+}
+
 export default function CVDocument() {
   const [locale, setLocale] = useState<Locale>('en');
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [themeReady, setThemeReady] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('whoami');
   const [copied, setCopied] = useState(false);
@@ -113,7 +153,28 @@ export default function CVDocument() {
     if (q === 'ar' || q === 'en') {
       setLocale(q);
     }
+    const initialTheme: Theme =
+      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    setTheme(initialTheme);
+    setThemeReady(true);
   }, []);
+
+  useEffect(() => {
+    if (!themeReady) return;
+    const html = document.documentElement;
+    html.dataset.theme = theme;
+    try {
+      localStorage.setItem('turki-cv-theme', theme);
+    } catch {}
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute('content', theme);
+    }
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'light' ? '#F6F8FC' : '#131E3A');
+    }
+  }, [theme, themeReady]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -226,6 +287,18 @@ export default function CVDocument() {
       docWithVT.startViewTransition(() => setLocale(next));
     } else {
       setLocale(next);
+    }
+  };
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (docWithVT.startViewTransition) {
+      docWithVT.startViewTransition(() => setTheme(next));
+    } else {
+      setTheme(next);
     }
   };
 
@@ -365,6 +438,21 @@ export default function CVDocument() {
                   </li>
                 ))}
               </ul>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  theme === 'dark' ? ui.switchToLightLabel : ui.switchToDarkLabel
+                }
+                title={
+                  theme === 'dark' ? ui.switchToLightLabel : ui.switchToDarkLabel
+                }
+                aria-pressed={theme === 'light'}
+                className="subtle-btn min-h-[38px] min-w-[38px] px-0 sm:min-h-[40px] sm:min-w-[40px]"
+              >
+                <ThemeIcon theme={theme} />
+              </button>
 
               <button
                 type="button"
